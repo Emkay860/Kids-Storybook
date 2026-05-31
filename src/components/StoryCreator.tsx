@@ -69,29 +69,29 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-6" id="story-creator-interface">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6" id="story-creator-interface">
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-[40px] border-4 border-[#4A4E69] p-6 md:p-10 shadow-[12px_12px_0px_0px_rgba(74,78,105,1)] relative overflow-visible"
+        className="bg-white rounded-[24px] sm:rounded-[40px] border-4 border-[#4A4E69] p-4 sm:p-6 md:p-10 shadow-[6px_6px_0px_0px_rgba(74,78,105,1)] sm:shadow-[12px_12px_0px_0px_rgba(74,78,105,1)] relative overflow-visible"
       >
-        {/* Playful Floating Starlight Stamps */}
-        <div className="absolute -top-4 -left-4 w-12 h-12 bg-[#6BCB77] border-4 border-[#4A4E69] rounded-lg rotate-12 z-10" />
-        <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-[#FF6B6B] border-4 border-[#4A4E69] rounded-full -rotate-12 z-10" />
+        {/* Playful Floating Starlight Stamps - Hidden on small screen viewports to avoid out-of-bounds horizontal scrollbars */}
+        <div className="hidden sm:block absolute -top-4 -left-4 w-12 h-12 bg-[#6BCB77] border-4 border-[#4A4E69] rounded-lg rotate-12 z-10" />
+        <div className="hidden sm:block absolute -bottom-4 -right-4 w-12 h-12 bg-[#FF6B6B] border-4 border-[#4A4E69] rounded-full -rotate-12 z-10" />
 
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 pb-6 border-b-4 border-[#4A4E69]/10">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-black text-[#4A4E69] tracking-tight flex items-center gap-2">
+        <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center mb-6 sm:mb-8 gap-4 pb-5 sm:pb-6 border-b-4 border-[#4A4E69]/10">
+          <div className="text-center md:text-left">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#4A4E69] tracking-tight flex items-center justify-center md:justify-start gap-2">
               <span>🪄 Paint Your Adventure!</span>
             </h2>
-            <p className="text-[#4A4E69]/80 mt-2 font-bold text-sm">Design your custom storybook character and watch as the magical paintbrush paints custom illustrations!</p>
+            <p className="text-[#4A4E69]/80 mt-2 font-bold text-xs sm:text-sm">Design your custom storybook character and watch as the magical paintbrush paints custom illustrations!</p>
           </div>
           
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={randomizeConfig}
-            className="flex items-center gap-2 bg-[#FFD93D] hover:bg-[#ffe16b] text-[#4A4E69] font-black px-5 py-3 rounded-full shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] cursor-pointer transition-all border-4 border-[#4A4E69] text-xs select-none shrink-0"
+            className="flex items-center justify-center gap-2 bg-[#FFD93D] hover:bg-[#ffe16b] text-[#4A4E69] font-black px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-[2px_2px_0px_0px_rgba(74,78,105,1)] sm:shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] cursor-pointer transition-all border-4 border-[#4A4E69] text-xs select-none shrink-0"
             type="button"
           >
             <Sparkles className="w-4 h-4 text-[#FF6B6B] stroke-[3px]" />
@@ -103,7 +103,7 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-rose-50 border-4 border-[#4A4E69] text-[#4A4E69] p-5 rounded-[24px] mb-8 flex items-start gap-3 text-sm font-bold shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]"
+            className="bg-rose-50 border-4 border-[#4A4E69] text-[#4A4E69] p-4 sm:p-5 rounded-[20px] sm:rounded-[24px] mb-6 sm:mb-8 flex items-start gap-3 text-xs sm:text-sm font-bold shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]"
           >
             <AlertCircle className="w-5 h-5 shrink-0 text-[#FF6B6B] mt-0.5" />
             <div>
@@ -113,14 +113,14 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
           </motion.div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
           {/* STEP 1: PROTAGONIST SECTION */}
-          <div className="bg-[#FFF8E7] rounded-[28px] p-6 border-4 border-[#4A4E69] space-y-5 shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
-            <h3 className="text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
-              <span className="text-xl">🌟</span> Step 1: Who is the Adventure's Hero?
+          <div className="bg-[#FFF8E7] rounded-[20px] sm:rounded-[28px] p-4 sm:p-6 border-4 border-[#4A4E69] space-y-4 sm:space-y-5 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
+            <h3 className="text-base sm:text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
+              <span className="text-lg sm:text-xl">🌟</span> Step 1: Who is the Adventure's Hero?
             </h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:grid-cols-2">
               {/* Name */}
               <div>
                 <label className="block text-[#4A4E69] font-black text-xs uppercase tracking-wider mb-2">Hero's Name</label>
@@ -175,9 +175,9 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
           </div>
 
           {/* STEP 2: WORLD & SETTING */}
-          <div className="bg-[#FFF8E7] rounded-[28px] p-6 border-4 border-[#4A4E69] space-y-4 shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
-            <h3 className="text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
-              <span className="text-xl">✈️</span> Step 2: Where is the Magical Setting?
+          <div className="bg-[#FFF8E7] rounded-[20px] sm:rounded-[28px] p-4 sm:p-6 border-4 border-[#4A4E69] space-y-4 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
+            <h3 className="text-base sm:text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
+              <span className="text-lg sm:text-xl">✈️</span> Step 2: Where is the Magical Setting?
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -186,13 +186,13 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
                   key={g.value}
                   type="button"
                   onClick={() => setGenre(g.value)}
-                  className={`flex items-center gap-3.5 p-4 rounded-2xl border-4 font-black text-xs cursor-pointer transition-all ${
+                  className={`flex items-center gap-3 sm:gap-3.5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-4 font-black text-xs cursor-pointer transition-all ${
                     genre === g.value
-                      ? "bg-[#4D96FF] border-[#4A4E69] text-white shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
+                      ? "bg-[#4D96FF] border-[#4A4E69] text-white shadow-[2px_2px_0px_0px_rgba(74,78,105,1)] sm:shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
                       : "bg-white border-[#4A4E69]/10 text-[#4A4E69] hover:border-[#4A4E69] hover:bg-white"
                   }`}
                 >
-                  <span className="text-2xl">{g.emoji}</span>
+                  <span className="text-xl sm:text-2xl">{g.emoji}</span>
                   <span className="text-left leading-tight">{g.label}</span>
                 </button>
               ))}
@@ -200,9 +200,9 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
           </div>
 
           {/* STEP 3: MORAL LESSON / THEME */}
-          <div className="bg-[#FFF8E7] rounded-[28px] p-6 border-4 border-[#4A4E69] space-y-4 shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
-            <h3 className="text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
-              <span className="text-xl">❤️</span> Step 3: What Core Virtue or Heart?
+          <div className="bg-[#FFF8E7] rounded-[20px] sm:rounded-[28px] p-4 sm:p-6 border-4 border-[#4A4E69] space-y-4 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
+            <h3 className="text-base sm:text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3">
+              <span className="text-lg sm:text-xl">❤️</span> Step 3: What Core Virtue or Heart?
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pb-1">
@@ -211,9 +211,9 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
                   key={t.value}
                   type="button"
                   onClick={() => setTheme(t.value)}
-                  className={`text-left p-4 rounded-xl border-4 font-black transition-all ${
+                  className={`text-left p-3.5 sm:p-4 rounded-xl border-4 font-black transition-all ${
                     theme === t.value
-                      ? "bg-[#6BCB77] border-[#4A4E69] text-white shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
+                      ? "bg-[#6BCB77] border-[#4A4E69] text-white shadow-[2px_2px_0px_0px_rgba(74,78,105,1)] sm:shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
                       : "bg-white border-[#4A4E69]/10 text-[#4A4E69] hover:border-[#4A4E69] hover:bg-white"
                   }`}
                 >
@@ -224,34 +224,34 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
           </div>
 
           {/* STEP 4: AGE GROUP & TONE CONTROLS */}
-          <div className="bg-[#FFF8E7] rounded-[28px] p-6 border-4 border-[#4A4E69] shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
-            <h3 className="text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3 mb-5">
-              <span className="text-xl">🎒</span> Step 4: Tailor Vocabulary & Book Vibe
+          <div className="bg-[#FFF8E7] rounded-[20px] sm:rounded-[28px] p-4 sm:p-6 border-4 border-[#4A4E69] shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)]">
+            <h3 className="text-base sm:text-lg font-black text-[#4A4E69] flex items-center gap-2 border-b-2 border-[#4A4E69]/10 pb-3 mb-4 sm:mb-5">
+              <span className="text-lg sm:text-xl">🎒</span> Step 4: Tailor Vocabulary & Book Vibe
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {/* Age Groups */}
               <div>
                 <label className="block text-[#4A4E69] font-black text-xs uppercase tracking-wider mb-2">Age / Reading Level</label>
-                <div className="flex gap-2 bg-white p-1.5 rounded-2xl border-4 border-[#4A4E69]">
+                <div className="grid grid-cols-3 gap-1 bg-white p-1 rounded-xl border-4 border-[#4A4E69]">
                   {(["toddler", "preschool", "school_age"] as const).map((ag) => (
                     <button
                       key={ag}
                       type="button"
                       onClick={() => setAgeGroup(ag)}
-                      className={`flex-1 py-2.5 rounded-xl font-black text-xs cursor-pointer capitalize transition-all ${
+                      className={`py-2 px-1 rounded-lg font-black text-[9px] sm:text-xs cursor-pointer capitalize transition-all ${
                         ageGroup === ag
-                          ? "bg-[#4D96FF] text-white"
+                          ? "bg-[#4D96FF] text-white shadow-sm"
                           : "text-[#4A4E69] hover:bg-slate-50"
                       }`}
                     >
-                      {ag === "toddler" ? "👶 Toddlers" : ag === "preschool" ? "🧸 Kids" : "🎒 Explorers"}
+                      {ag === "toddler" ? "👶 Toddler" : ag === "preschool" ? "🧸 Kids" : "🎒 Explorers"}
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-[#4A4E69]/70 mt-2 italic px-1 font-bold">
+                <p className="text-[10px] sm:text-[11px] text-[#4A4E69]/70 mt-2 italic px-1 font-bold">
                   {ageGroup === "toddler" && "⭐ Toddler level uses repeating rhythmic rhymes, cute onomatopoeias, and ultra sensory words."}
-                  {ageGroup === "preschool" && "⭐ Preschoool level uses sweet sentences, educational terms, and rich rhythmic dialogue."}
+                  {ageGroup === "preschool" && "⭐ Preschool level uses sweet sentences, educational terms, and rich rhythmic dialogue."}
                   {ageGroup === "school_age" && "⭐ Explorer level features complex plots, rich vocabulary development, and vibrant idioms."}
                 </p>
               </div>
@@ -259,15 +259,15 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
               {/* Story Tone */}
               <div>
                 <label className="block text-[#4A4E69] font-black text-xs uppercase tracking-wider mb-2">Artistic Vibe / Tone</label>
-                <div className="flex gap-2 bg-white p-1.5 rounded-2xl border-4 border-[#4A4E69]">
+                <div className="grid grid-cols-2 xs:grid-cols-4 md:grid-cols-2 gap-1 bg-white p-1 rounded-xl border-4 border-[#4A4E69]">
                   {(["whimsical", "funny", "calm", "adventurous"] as const).map((tn) => (
                     <button
                       key={tn}
                       type="button"
                       onClick={() => setTone(tn)}
-                      className={`flex-1 py-2.5 rounded-xl font-black text-xs cursor-pointer capitalize transition-all ${
+                      className={`py-2 px-1 rounded-lg font-black text-[9px] sm:text-xs cursor-pointer capitalize transition-all text-center ${
                         tone === tn
-                          ? "bg-[#4D96FF] text-white"
+                          ? "bg-[#4D96FF] text-white shadow-sm"
                           : "text-[#4A4E69] hover:bg-slate-50"
                       }`}
                     >
@@ -289,20 +289,20 @@ export default function StoryCreator({ onGenerate, isGenerating, error }: StoryC
               whileTap={{ scale: 0.98 }}
               disabled={isGenerating}
               type="submit"
-              className={`w-full sm:w-auto min-w-[320px] bg-[#6BCB77] hover:bg-[#5fc06c] text-white font-black text-lg px-8 py-4.5 rounded-full shadow-[5px_5px_0px_0px_#4A4E69] border-4 border-[#4A4E69] flex items-center justify-center gap-3 cursor-pointer select-none transition-all ${
+              className={`w-full sm:w-auto sm:min-w-[320px] bg-[#6BCB77] hover:bg-[#5fc06c] text-white font-black text-base sm:text-lg px-6 sm:px-8 py-3.5 sm:py-4.5 rounded-full shadow-[3px_3px_0px_0px_#4A4E69] sm:shadow-[5px_5px_0px_0px_#4A4E69] border-4 border-[#4A4E69] flex items-center justify-center gap-3 cursor-pointer select-none transition-all ${
                 isGenerating ? "opacity-60 cursor-not-allowed shadow-none translate-y-1" : ""
               }`}
             >
               {isGenerating ? (
                 <>
-                  <RefreshCw className="w-6 h-6 animate-spin text-white stroke-[3px]" />
+                  <RefreshCw className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-white stroke-[3px]" />
                   Mixing Magic Inks...
                 </>
               ) : (
                 <>
-                  <Wand2 className="w-6 h-6 text-white stroke-[3px]" />
+                  <Wand2 className="w-5 h-5 sm:w-6 sm:h-6 text-white stroke-[3px]" />
                   Generate Storybook!
-                  <ArrowRight className="w-5 h-5 text-white stroke-[3px]" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-white stroke-[3px]" />
                 </>
               )}
             </motion.button>

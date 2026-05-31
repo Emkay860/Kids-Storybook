@@ -170,29 +170,29 @@ export default function App() {
       <div className="absolute bottom-6 right-6 w-16 h-16 bg-[#FF6B6B] border-4 border-[#4A4E69] rounded-full -rotate-12 opacity-15 pointer-events-none" />
 
       {/* --- SITE NAVIGATION HEADER BANNER --- */}
-      <header className="bg-[#FFF8E7] border-b-4 border-[#4A4E69] sticky top-0 z-50 py-4 px-6 md:px-8">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
+      <header className="bg-[#FFF8E7] border-b-4 border-[#4A4E69] sticky top-0 z-50 py-3.5 px-4 sm:px-6 md:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div 
             onClick={() => { setActiveView('bookshelf'); stopSpeechIfAny(); }} 
-            className="flex items-center gap-3 cursor-pointer selection:bg-transparent"
+            className="flex items-center gap-3 cursor-pointer selection:bg-transparent justify-center sm:justify-start w-full sm:w-auto"
           >
-            <div className="w-10 h-10 bg-[#FF6B6B] rounded-full flex items-center justify-center shadow-lg border-2 border-white">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#FF6B6B] rounded-full flex items-center justify-center shadow-lg border-2 border-white shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
               </svg>
             </div>
-            <div>
-              <h1 className="text-2xl md:text-3xl font-black text-[#4A4E69] tracking-tight leading-none">
+            <div className="text-left">
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-[#4A4E69] tracking-tight leading-none">
                 Starlight Stories
               </h1>
-              <p className="text-[10px] text-[#4A4E69] opacity-75 font-semibold tracking-widest mt-1 uppercase">Read Aloud & Illustrate 🪄</p>
+              <p className="text-[9px] sm:text-[10px] text-[#4A4E69] opacity-75 font-semibold tracking-widest mt-0.5 sm:mt-1 uppercase">Read Aloud & Illustrate 🪄</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 justify-center sm:justify-end w-full sm:w-auto">
             <button
               onClick={() => { setActiveView('bookshelf'); stopSpeechIfAny(); }}
-              className={`px-5 py-2 font-bold text-sm rounded-full art-button cursor-pointer border-4 border-[#4A4E69] ${
+              className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2 font-bold text-xs sm:text-sm rounded-full art-button cursor-pointer border-4 border-[#4A4E69] ${
                 activeView === 'bookshelf' 
                   ? "bg-[#FFD93D] text-[#4A4E69] shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
                   : "bg-white text-[#4A4E69] opacity-90 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
@@ -202,14 +202,14 @@ export default function App() {
             </button>
             <button
               onClick={() => { setActiveView('creator'); stopSpeechIfAny(); }}
-              className={`px-5 py-2 font-bold text-sm rounded-full art-button cursor-pointer border-4 border-[#4A4E69] flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2 font-bold text-xs sm:text-sm rounded-full art-button cursor-pointer border-4 border-[#4A4E69] flex items-center justify-center gap-1 sm:gap-1.5 ${
                 activeView === 'creator' 
                   ? "bg-[#FFD93D] text-[#4A4E69] shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
                   : "bg-white text-[#4A4E69] opacity-90 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
               }`}
             >
-              <Wand2 className="w-3.5 h-3.5" />
-              Create Story
+              <Wand2 className="w-3.5 h-3.5 shrink-0" />
+              Create
             </button>
           </div>
         </div>

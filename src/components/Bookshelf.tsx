@@ -24,30 +24,30 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-6" id="virtual-library-bookshelf">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6" id="virtual-library-bookshelf">
       {/* BRIEF WELCOME BANNER */}
-      <div className="text-center mb-12 max-w-2xl mx-auto relative">
+      <div className="text-center mb-6 sm:mb-12 max-w-2xl mx-auto relative px-1">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-1.5 bg-[#FFD93D] border-4 border-[#4A4E69] text-[#4A4E69] px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider mb-4 shadow-[3px_3px_0px_0px_rgba(74,78,105,1)]"
+          className="inline-flex items-center gap-1.5 bg-[#FFD93D] border-4 border-[#4A4E69] text-[#4A4E69] px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider mb-3 sm:mb-4 shadow-[2px_2px_0px_0px_rgba(74,78,105,1)]"
         >
-          <Star className="w-3.5 h-3.5 fill-[#FF6B6B] stroke-[#4A4E69] stroke-2" />
+          <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#FF6B6B] stroke-[#4A4E69] stroke-2" />
           <span>Magic Story Corner</span>
         </motion.div>
         
-        <h1 className="text-4xl md:text-5xl font-black text-[#4A4E69] tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#4A4E69] tracking-tight leading-tight">
           Read, Listen & Learn!
         </h1>
-        <p className="text-[#4A4E69]/80 font-bold mt-3 leading-relaxed text-sm md:text-base">
+        <p className="text-[#4A4E69]/80 font-bold mt-2 sm:mt-3 leading-relaxed text-xs sm:text-sm md:text-base">
           Pick a cozy book from the shelf below to look at pictures, listen to magical text-to-speech, and expand your vocabulary, or paint your own custom starry adventure!
         </p>
       </div>
 
       {/* CATEGORY FILTER SHELF & WRITE BUTTON */}
-      <div className="flex flex-col md:flex-row justify-between items-center bg-white border-4 border-[#4A4E69] rounded-[28px] p-4 mb-10 gap-4 shadow-[6px_6px_0px_0px_rgba(74,78,105,1)]">
-        <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+      <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center bg-white border-4 border-[#4A4E69] rounded-[20px] sm:rounded-[28px] p-3 sm:p-4 mb-6 sm:mb-10 gap-3 sm:gap-4 shadow-[4px_4px_0px_0px_rgba(74,78,105,1)] sm:shadow-[6px_6px_0px_0px_rgba(74,78,105,1)]">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center md:justify-start">
           {[
             { value: "all", label: "📚 All Books" },
             { value: "forest", label: "🌲 Whispering Forest" },
@@ -57,10 +57,10 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
             <button
               key={cat.value}
               onClick={() => setFilter(cat.value)}
-              className={`px-4 py-2 rounded-full text-xs font-black cursor-pointer transition-all border-2 border-[#4A4E69] ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-black cursor-pointer transition-all border-2 border-[#4A4E69] ${
                 filter === cat.value
                   ? "bg-[#FF6B6B] text-white shadow-[2px_2px_0px_0px_rgba(74,78,105,1)]"
-                  : "bg-[#FFF8E7] hover:bg-[#FFF] text-[#4A4E69] shadow-[2px_2px_0px_0px_rgba(74,78,105,0.5)]"
+                  : "bg-[#FFF8E7] hover:bg-[#FFF] text-[#4A4E69] shadow-[1px_1px_0px_0px_rgba(74,78,105,0.5)] sm:shadow-[2px_2px_0px_0px_rgba(74,78,105,0.5)]"
               }`}
             >
               {cat.label}
@@ -72,7 +72,7 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={onNavigateToCreator}
-          className="w-full md:w-auto bg-[#6BCB77] hover:bg-[#5bba67] text-white font-black text-sm px-6 py-3.5 rounded-full shadow-[4px_4px_0px_0px_rgba(74,78,105,1)] cursor-pointer border-4 border-[#4A4E69] flex items-center justify-center gap-2 select-none"
+          className="w-full md:w-auto bg-[#6BCB77] hover:bg-[#5bba67] text-white font-black text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full shadow-[3px_3px_0px_0px_rgba(74,78,105,1)] sm:shadow-[4px_4px_0px_0px_rgba(74,78,105,1)] cursor-pointer border-4 border-[#4A4E69] flex items-center justify-center gap-2 select-none"
         >
           <Plus className="w-4 h-4 text-white stroke-[3px]" />
           Write a New Book!
@@ -93,7 +93,7 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredStories.map((story, i) => {
             const firstPageImage = story.pages[0]?.imageUrl;
             const ageTag = story.config.ageGroup === 'toddler' ? "👶 Toddlers" : story.config.ageGroup === 'preschool' ? "🧸 Kids" : "🎒 Big Kids";
@@ -115,10 +115,10 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
               sideSpineColor = "bg-[#FF6B6B]";
               coverGradient = "from-[#FF6B6B] to-[#FFF8E7]";
             }
-
+ 
             // Detect if this is a custom-written story
             const isCustom = story.id !== "luna-jellyfish" && story.id !== "olli-robot";
-
+ 
             return (
               <motion.div
                 key={story.id}
@@ -126,7 +126,7 @@ export default function Bookshelf({ stories, onSelectStory, onDeleteStory, onNav
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: i * 0.05 }}
                 whileHover={{ y: -5 }}
-                className="bg-white rounded-[32px] border-4 border-[#4A4E69] p-4 transition-all shadow-[8px_8px_0px_0px_rgba(74,78,105,1)] flex flex-col justify-between group relative overflow-hidden"
+                className="bg-white rounded-[24px] sm:rounded-[32px] border-4 border-[#4A4E69] p-4 transition-all shadow-[4px_4px_0px_0px_rgba(74,78,105,1)] sm:shadow-[8px_8px_0px_0px_rgba(74,78,105,1)] flex flex-col justify-between group relative overflow-hidden"
               >
                 {/* Book Cover mock-3D panel */}
                 <div 
