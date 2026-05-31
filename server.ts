@@ -218,12 +218,12 @@ Requirements:
       try {
         const response = await client.models.generateContent({
           model: "gemini-3.1-flash-tts-preview",
-          contents: [{ parts: [{ text: `Read this story page book aloud with high expression, wonder, and kid-friendly storytelling: ${text}` }] }],
+          contents: [{ parts: [{ text: `Perform as a warm, highly expressive human children's book narrator reading this story page. Speak with natural child-friendly voice inflections, breathing pauses, beautiful storytelling cadences, and emotional warmth. Do NOT sound like a flat robot or digital simulator. Speak clearly, kindly, and with loving expression. Here is the story text to read: ${text}` }] }],
           config: {
             responseModalities: ['AUDIO'],
             speechConfig: {
               voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: voiceName || 'Kore' }, // Puck, Charon, Kore, Fenrir, Zephyr
+                prebuiltVoiceConfig: { voiceName: voiceName || 'Aoede' }, // Aoede, Puck, Charon, Kore, Fenrir, Zephyr
               }
             }
           }

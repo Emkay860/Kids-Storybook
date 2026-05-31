@@ -7,6 +7,15 @@ import {
 import { Story, StoryPage } from "../types";
 import MagicIllustrator from "./MagicIllustrator";
 
+const GEMINI_VOICES = [
+  { id: "Aoede", label: "🎀 Aoede (Gentle & Dreamy Female)", desc: "Warm, soft, soothing female voice - perfect for bedtime stories." },
+  { id: "Kore", label: "🍎 Kore (Bright & Clear Female)", desc: "Cheerful and expressive female voice - like an enthusiastic library storyteller." },
+  { id: "Zephyr", label: "🍃 Zephyr (Warm & Helpful Male)", desc: "Calm, gentle, and friendly male companion voice." },
+  { id: "Charon", label: "📖 Charon (Wise & Cozy Male)", desc: "Rich, soothing storybook cadence, excellent for bedtime." },
+  { id: "Fenrir", label: "🏔️ Fenrir (Resonant & Calm Male)", desc: "Deep, comfortable male storyteller voice." },
+  { id: "Puck", label: "🎈 Puck (Playful & Lively Child-like)", desc: "High-spirited, animated, and child-like voice - great for fun toddler adventures." },
+];
+
 interface StoryReaderProps {
   story: Story;
   onBack: () => void;
@@ -16,8 +25,9 @@ interface StoryReaderProps {
 export default function StoryReader({ story, onBack, onUpdateStory }: StoryReaderProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [voiceType, setVoiceType] = useState<'device' | 'magic'>('device');
+  const [voiceType, setVoiceType] = useState<'device' | 'magic'>('magic');
   const [currentWordIndex, setCurrentWordIndex] = useState<number | null>(null);
+  const [selectedAiVoice, setSelectedAiVoice] = useState<string>('Aoede');
   
   // Audio playback speed (for Toddlers to Schoolers)
   const [speed, setSpeed] = useState<number>(1); // 0.8: Turtle, 1.0: Normal, 1.2: Rabbit
@@ -199,13 +209,12 @@ export default function StoryReader({ story, onBack, onUpdateStory }: StoryReade
   const runMagicGeminiVoice = async () => {
     setIsPlaying(true);
     try {
-      const isKidVoice = story.config.ageGroup === 'toddler';
       const response = await fetch("/api/stories/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
           text: activePage.text,
-          voiceName: isKidVoice ? 'Puck' : 'Zephyr' // Puck is high-pitched child-like, Zephyr is warm and gentle
+          voiceName: selectedAiVoice
         })
       });
 
@@ -484,6 +493,29 @@ export default function StoryReader({ story, onBack, onUpdateStory }: StoryReade
                     >
                       🐰 Fast
                     </button>
+                  </div>
+                )}
+
+                {/* AI Voice selector (Only for Premium AI engine) */}
+                {voiceType === 'magic' && (
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="relative">
+                      <select
+                        value={selectedAiVoice}
+                        onChange={(e) => { stopNarration(); setSelectedAiVoice(e.target.value); }}
+                        className="bg-white border-4 border-[#4A4E69] rounded-2xl px-4 py-2 font-black text-xs text-[#4A4E69] focus:outline-none cursor-pointer shadow-[2px_2px_0px_0px_rgba(74,78,105,1)] hover:bg-[#FFF8E7] transition-all select-none pr-8 appearance-none"
+                        style={{ backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234A4E69%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 8px center', backgroundSize: '16px' }}
+                      >
+                        {GEMINI_VOICES.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <span className="text-[10px] text-[#4A4E69]/70 font-bold max-w-[180px] leading-tight">
+                      {GEMINI_VOICES.find(v => v.id === selectedAiVoice)?.desc}
+                    </span>
                   </div>
                 )}
               </div>
