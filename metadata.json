@@ -1,0 +1,6 @@
+{
+  "name": "Kids Storybook Aloud & Illustrator",
+  "description": "An interactive kids storybook reader that generates magical stories, reads them aloud, and creates custom illustrations for every page using Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

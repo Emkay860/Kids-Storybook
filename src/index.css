@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@450;600;800&family=Quicksand:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fredoka", "Quicksand", system-ui, -apple-system, sans-serif;
+  --font-serif: "Quicksand", "Fredoka", Georgia, serif;
+  
+  /* Artistic Flair Themes */
+  --color-art-cream: #FFF8E7;
+  --color-art-slate: #4A4E69;
+  --color-art-coral: #FF6B6B;
+  --color-art-gold: #FFD93D;
+  --color-art-green: #6BCB77;
+  --color-art-sky: #4D96FF;
+}
+
+body {
+  background-color: var(--color-art-cream);
+  font-family: var(--font-sans);
+}
+
+/* Base style overrides to make everything look incredibly artistic and stylized */
+.art-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #4A4E69;
+}
+
+.art-shadow-md {
+  box-shadow: 6px 6px 0px 0px #4A4E69;
+}
+
+.art-shadow-lg {
+  box-shadow: 10px 10px 0px 0px #4A4E69;
+}
+
+.art-shadow-xl {
+  box-shadow: 12px 12px 0px 0px rgba(74, 78, 105, 0.15);
+}
+
+.art-border {
+  border: 4px solid #4A4E69;
+}
+
+.art-border-2 {
+  border: 2px solid #4A4E69;
+}
+
+.art-border-b {
+  border-bottom: 4px solid #4A4E69;
+}
+
+.art-button {
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.art-button:hover {
+  transform: translateY(2px);
+}
+
+.art-button:active {
+  transform: translateY(4px);
+}
+
+/* Custom extra line height for readability under kid speech narrations */
+.leading-extra-relaxed {
+  line-height: 2.15;
+}
